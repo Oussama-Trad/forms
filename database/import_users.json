@@ -1,0 +1,29 @@
+[
+  {
+    "_id": { "$oid": "65f1000000000000000000a1" },
+    "nom": "Admin",
+    "prenom": "System",
+    "email": "admin@qualipro.com",
+    "password": "admin123",
+    "role": "ADMIN",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000a2" },
+    "nom": "Dupont",
+    "prenom": "Jean",
+    "email": "jean.dupont@qualipro.com",
+    "password": "password123",
+    "role": "MANAGER",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000a3" },
+    "nom": "Martin",
+    "prenom": "Sophie",
+    "email": "sophie.martin@qualipro.com",
+    "password": "password123",
+    "role": "WORKER",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  }
+]

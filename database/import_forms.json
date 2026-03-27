@@ -1,0 +1,89 @@
+[
+  {
+    "_id": { "$oid": "65f1000000000000000000c1" },
+    "type": "INCIDENT",
+    "userId": "65f1000000000000000000a3",
+    "audioId": "65f1000000000000000000b1",
+    "data": {
+      "formType": "INCIDENT",
+      "date": "2026-03-27T10:00:00",
+      "location": "Site A - Warehouse Entrance",
+      "severity": "MODERATE",
+      "description": "Worker slipped on wet floor",
+      "reporter": "Sophie Martin",
+      "actionTaken": "First aid provided, area cordoned off"
+    },
+    "status": "PENDING_REVIEW",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" },
+    "updatedAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000c2" },
+    "type": "AUDIT",
+    "userId": "65f1000000000000000000a2",
+    "audioId": "65f1000000000000000000b2",
+    "data": {
+      "formType": "AUDIT",
+      "date": "2026-03-27T10:00:00",
+      "location": "Site B",
+      "quarter": "Q1-2026",
+      "findings": "Minor PPE storage issues",
+      "inspector": "Jean Dupont",
+      "result": "PASS_WITH_REMARKS"
+    },
+    "status": "APPROVED",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" },
+    "updatedAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000c3" },
+    "type": "INSPECTION",
+    "userId": "65f1000000000000000000a2",
+    "audioId": null,
+    "data": {
+      "formType": "INSPECTION",
+      "date": "2026-03-27T10:00:00",
+      "location": "Site C - Production Floor",
+      "items": ["fire exits", "electrical panels", "machine guards"],
+      "status": "ALL_OK"
+    },
+    "status": "APPROVED",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" },
+    "updatedAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000c4" },
+    "type": "RISK_ASSESSMENT",
+    "userId": "65f1000000000000000000a1",
+    "audioId": null,
+    "data": {
+      "formType": "RISK_ASSESSMENT",
+      "date": "2026-03-27T10:00:00",
+      "activity": "Forklift operation",
+      "riskLevel": "HIGH",
+      "controls": ["training required", "speed limiters", "pedestrian zones"],
+      "reviewer": "Admin System"
+    },
+    "status": "DRAFT",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" },
+    "updatedAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000c5" },
+    "type": "INCIDENT",
+    "userId": "65f1000000000000000000a3",
+    "audioId": null,
+    "data": {
+      "formType": "INCIDENT",
+      "date": "2026-03-27T10:00:00",
+      "location": "Site A - Loading Dock",
+      "severity": "LOW",
+      "description": "Minor hand cut while handling packaging material",
+      "reporter": "Sophie Martin",
+      "actionTaken": "First aid applied, safety gloves distributed"
+    },
+    "status": "DRAFT",
+    "createdAt": { "$date": "2026-03-27T10:00:00.000Z" },
+    "updatedAt": { "$date": "2026-03-27T10:00:00.000Z" }
+  }
+]

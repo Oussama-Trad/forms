@@ -1,41 +1,61 @@
-# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+# ── Java / Maven ────────────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.logs
+*.iml
+.mvn/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
 
-# dependencies
-node_modules/
+# ── Spring Boot ──────────────────────────────────────────────────────────────
+spring.pid
+*.pid
 
-# Expo
-.expo/
-dist/
-web-build/
-expo-env.d.ts
+# ── IDE files ────────────────────────────────────────────────────────────────
+.idea/
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+*.swp
+*.swo
 
-# Native
-.kotlin/
-*.orig.*
-*.jks
-*.p8
-*.p12
-*.key
-*.mobileprovision
+# ── Uploads (local audio files) ──────────────────────────────────────────────
+uploads/
 
-# Metro
-.metro-health-check*
+# ── Environment variables ────────────────────────────────────────────────────
+.env
+.env.local
+.env.production
 
-# debug
-npm-debug.*
-yarn-debug.*
-yarn-error.*
+# ── Logs ─────────────────────────────────────────────────────────────────────
+logs/
+*.log
 
-# macOS
+# ── OS files ─────────────────────────────────────────────────────────────────
 .DS_Store
-*.pem
+Thumbs.db
 
-# local env files
-.env*.local
+# ── React Native / Expo ──────────────────────────────────────────────────────
+mobile/node_modules/
+mobile/.expo/
+mobile/.expo-shared/
+mobile/dist/
+mobile/web-build/
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/*.orig.*
+mobile/npm-debug.*
+mobile/yarn-error.log
 
-# typescript
-*.tsbuildinfo
-
-# generated native folders
-/ios
-/android
+# ── MongoDB ──────────────────────────────────────────────────────────────────
+*.mongo
+node_modules

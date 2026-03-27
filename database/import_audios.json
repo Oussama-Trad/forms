@@ -1,0 +1,20 @@
+[
+  {
+    "_id": { "$oid": "65f1000000000000000000b1" },
+    "filePath": "uploads/audio/sample_incident_report.m4a",
+    "userId": "65f1000000000000000000a3",
+    "transcription": "Incident report: Worker slipped on wet floor at Site A near warehouse entrance. Severity moderate. First aid provided.",
+    "status": "COMPLETED",
+    "uploadDate": { "$date": "2026-03-27T10:00:00.000Z" },
+    "processingTime": 2340
+  },
+  {
+    "_id": { "$oid": "65f1000000000000000000b2" },
+    "filePath": "uploads/audio/audit_report_q1.m4a",
+    "userId": "65f1000000000000000000a2",
+    "transcription": "Quarterly audit report for Site B. Fire extinguishers checked, emergency exits clear. Minor issues with PPE storage.",
+    "status": "COMPLETED",
+    "uploadDate": { "$date": "2026-03-27T10:00:00.000Z" },
+    "processingTime": 1890
+  }
+]

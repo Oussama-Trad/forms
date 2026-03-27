@@ -1,0 +1,150 @@
+{
+  "info": {
+    "name": "QHSE Backend API",
+    "_postman_id": "qhse-api-collection-v1",
+    "description": "Complete Postman collection for the QualiPro QHSE Spring Boot backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:8080", "type": "string" },
+    { "key": "USER_ID",  "value": "65f1000000000000000000a3", "type": "string" },
+    { "key": "FORM_ID",  "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/api/users",
+            "description": "Returns all registered users (passwords excluded)."
+          }
+        },
+        {
+          "name": "Get User By Email",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{BASE_URL}}/api/users/email?email=admin@qualipro.com",
+              "query": [{ "key": "email", "value": "admin@qualipro.com" }]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/api/users",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test\",\n  \"prenom\": \"User\",\n  \"email\": \"test.user@qualipro.com\",\n  \"password\": \"password123\",\n  \"role\": \"WORKER\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "item": [
+        {
+          "name": "Get All Forms",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/api/forms"
+          }
+        },
+        {
+          "name": "Get Forms By User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{BASE_URL}}/api/forms?userId={{USER_ID}}",
+              "query": [{ "key": "userId", "value": "{{USER_ID}}" }]
+            }
+          }
+        },
+        {
+          "name": "Get Forms By Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{BASE_URL}}/api/forms?status=DRAFT",
+              "query": [{ "key": "status", "value": "DRAFT" }]
+            }
+          }
+        },
+        {
+          "name": "Get Form By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{BASE_URL}}/api/forms/{{FORM_ID}}"
+          }
+        },
+        {
+          "name": "Create Form",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/api/forms",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"INCIDENT\",\n  \"userId\": \"{{USER_ID}}\",\n  \"data\": {\n    \"location\": \"Site A\",\n    \"severity\": \"HIGH\",\n    \"description\": \"Test incident\"\n  },\n  \"status\": \"DRAFT\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Form",
+          "request": {
+            "method": "PUT",
+            "url": "{{BASE_URL}}/api/forms/{{FORM_ID}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Form",
+          "request": {
+            "method": "DELETE",
+            "url": "{{BASE_URL}}/api/forms/{{FORM_ID}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audio",
+      "item": [
+        {
+          "name": "Upload Audio (mock)",
+          "request": {
+            "method": "POST",
+            "url": "{{BASE_URL}}/api/audio/upload",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "file",   "type": "file",  "src": "/path/to/sample.m4a" },
+                { "key": "userId", "type": "text",  "value": "{{USER_ID}}" }
+              ]
+            },
+            "description": "Upload an audio file. Returns transcription + generated form ID."
+          }
+        },
+        {
+          "name": "Get Audio By User",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{BASE_URL}}/api/audio?userId={{USER_ID}}",
+              "query": [{ "key": "userId", "value": "{{USER_ID}}" }]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
